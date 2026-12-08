@@ -1,0 +1,12 @@
+diff -ru a/inst/tools/starvz_csv.c b/inst/tools/starvz_csv.c
+--- a/inst/tools/starvz_csv.c	2026-12-08 13:55:35.843718669 -0300
++++ b/inst/tools/starvz_csv.c	2026-12-08 13:55:35.853055718 -0300
+@@ -257,7 +257,7 @@
+   //Headers
+   write_to_kind(KIND_MEMORY, out_files, "Nature, ResourceId, Type, Start, End, Duration, Depth, Value\n", 61);
+   write_to_kind(KIND_COMM, out_files, "Nature, ResourceId, Type, Start, End, Duration, Depth, Value\n", 61);
+-  write_to_kind(KIND_WORKER, out_files, "Nature, ResourceId, Type, Start, End, Duration, Depth, Value, Size, Params, Footprint, Tag, JobId, SubmitOrder, GFlop, X, Y, Iteration, Subiteration\n", 149);
++  write_to_kind(KIND_WORKER, out_files, "Nature, ResourceId, Type, Start, End, Duration, Depth, Value, Size, Params, Footprint, Tag, JobId, SubmitOrder, Priority, GFlop, X, Y, Iteration, Subiteration, NumaNodes\n", 170);
+   write_to_kind(KIND_OTHER, out_files, "Nature, ResourceId, Type, Start, End, Duration, Depth, Value\n", 61);
+   write_to_kind(KIND_VAR, out_files, "Nature, ResourceId, Type, Start, End, Duration, Value\n", 54);
+   write_to_kind(KIND_LINK, out_files, "Nature, Container, Type, Start, End, Duration, Size, Origin, Dest, Key, Tag, MPIType, Priority, Handle\n", 103);

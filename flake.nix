@@ -14,6 +14,11 @@
 			enableCUDA = false;
 			enableTrace = true;
             extraOptions = [ "--enable-maxcpus=256" ];
+		}).overrideAttrs (old: {
+			patches = (old.patches or [ ]) ++ [
+				# Fixes transfer sizes >= 4 GiB being truncated to 32 bits in the paje output.
+				./starpu-fxt-transfer-size.patch
+			];
 		});
 		pkgs = import nixpkgs { inherit system; };
 		starvz = pkgs.callPackage ./starvz.nix {};

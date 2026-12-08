@@ -1,0 +1,55 @@
+diff -ru a/R/phase1_parse_csv.R b/R/phase1_parse_csv.R
+--- a/R/phase1_parse_csv.R	2026-12-04 14:57:32.126483926 -0300
++++ b/R/phase1_parse_csv.R	2026-12-04 14:57:32.131262162 -0300
+@@ -56,7 +56,7 @@
+       Footprint = as.factor(.data$Footprint),
+       Tag = as.factor(.data$Tag),
+       Value = as.factor(.data$Value),
+-      Size = as.integer(.data$Size),
++      Size = as.numeric(.data$Size),
+       Params = as.factor(.data$Params),
+       GFlop = as.numeric(.data$GFlop),
+       X = as.integer(.data$X),
+@@ -851,7 +851,7 @@
+         mutate(
+           Handles = strsplit(pm$Handles, " "),
+           Modes = strsplit(pm$Modes, " "),
+-          Sizes = lapply(strsplit(pm$Sizes, " "), as.integer)
++          Sizes = lapply(strsplit(pm$Sizes, " "), as.numeric)
+         )
+       # unnest the lists
+       task_handles <- unnest(handles_dep, cols = c(.data$Handles, .data$Modes, .data$Sizes)) %>%
+@@ -887,7 +887,7 @@
+         Value = col_character(),
+         Handle = col_character(),
+         Info = col_integer(),
+-        Size = col_integer(),
++        Size = col_double(),
+         Tid = col_character(),
+         Src = col_character()
+       )
+@@ -1050,7 +1050,7 @@
+         Start = col_double(),
+         End = col_double(),
+         Duration = col_double(),
+-        Size = col_integer(),
++        Size = col_double(),
+         Origin = col_character(),
+         Dest = col_character(),
+         Key = col_character(),
+diff -ru a/R/phase2.R b/R/phase2.R
+--- a/R/phase2.R	2026-12-04 14:57:32.126532770 -0300
++++ b/R/phase2.R	2026-12-04 14:57:32.133376987 -0300
+@@ -301,10 +301,10 @@
+   if (is.null(data$Version)) {
+     starvz_warn("This is a old StarVZ trace, trying to be retrocompatible")
+     data$Application <- data$State %>% filter(.data$Application)
+-    data$Application <- data$Application %>% mutate(Size = as.integer(.data$Size))
++    data$Application <- data$Application %>% mutate(Size = as.numeric(.data$Size))
+     data$Starpu <- data$State %>%
+       filter(.data$Type == "Worker State", .data$Application == FALSE) %>%
+-      mutate(Size = as.integer(.data$Size))
++      mutate(Size = as.numeric(.data$Size))
+     data$Comm_state <- data$State %>%
+       filter(.data$Type == "Communication Thread State") %>%
+       select(-.data$Position, -.data$Height)

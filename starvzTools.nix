@@ -38,7 +38,12 @@ in
          makeWrapper
          myR
     ];
-    patchPhase = ''
+    patches = [
+        # Add Priority and NumaNodes to the worker-state CSV header so it matches
+        # StarPU 1.4's paje event 20 fields (pairs with starvz-worker-columns.patch).
+        ./starvz-csv-worker-header.patch
+    ];
+    postPatch = ''
         patchShebangs inst/tools/*.R
         patchShebangs inst/tools/*.sh
     '';

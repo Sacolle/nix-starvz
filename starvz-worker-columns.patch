@@ -1,0 +1,36 @@
+diff -ru a/R/phase1_parse_csv.R b/R/phase1_parse_csv.R
+--- a/R/phase1_parse_csv.R	2026-12-08 13:55:35.847534767 -0300
++++ b/R/phase1_parse_csv.R	2026-12-08 13:55:35.859266028 -0300
+@@ -36,10 +36,12 @@
+         JobId = col_character(),
+         GFlop = col_character(),
+         SubmitOrder = col_character(),
++        Priority = col_character(),
+         X = col_character(),
+         Y = col_character(),
+         Iteration = col_character(),
+-        Subiteration = col_character()
++        Subiteration = col_character(),
++        NumaNodes = col_character()
+       )
+     ))
+   } else {
+@@ -62,7 +64,8 @@
+       X = as.integer(.data$X),
+       Y = as.integer(.data$Y),
+       Iteration = as.integer(.data$Iteration),
+-      Subiteration = as.integer(.data$Subiteration)
++      Subiteration = as.integer(.data$Subiteration),
++      Priority = as.integer(.data$Priority)
+     ) %>% filter(!is.na(.data$ResourceId))
+ 
+   if ((dfw %>% nrow()) == 0) stop("After reading worker states, number of rows is zero.")
+@@ -147,6 +150,8 @@
+       -.data$JobId,
+       -.data$GFlop,
+       -.data$SubmitOrder,
++      -.data$Priority,
++      -.data$NumaNodes,
+       -.data$X,
+       -.data$Y,
+       -.data$Iteration,

@@ -81,11 +81,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1789579812,
-        "narHash": "sha256-Pf5HM43tpaiLqYPW0pVnKc3+vf+6RuXM4+7wOMKZKJU=",
+        "lastModified": 1796746439,
+        "narHash": "sha256-H4KS9PcsgYgdnEETmAsMQ+1kD8tvBesz4Xhu8mlf42I=",
         "owner": "Sacolle",
         "repo": "nix-starpu",
-        "rev": "3e05ad299208df0c40f6d2bac7a207c5be0e0fa4",
+        "rev": "cd9e43e8934541463983eb440a27187129a0d2a3",
         "type": "github"
       },
       "original": {
